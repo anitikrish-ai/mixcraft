@@ -1,0 +1,12 @@
+{
+  "name": "mixcraft",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server/server.js",
+    "start": "node server/server.js",
+    "build": "node tools/build.js",
+    "lint": "find src server -name '*.js' -exec node --check {} +",
+    "test": "node --test tests/*.test.js"
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "tileSize": 32,
+  "tiles": [
+    "grass_top",
+    "grass_side",
+    "dirt",
+    "stone",
+    "cobblestone",
+    "log_side",
+    "log_top",
+    "leaves",
+    "sand",
+    "glass",
+    "water",
+    "lava",
+    "coal_ore",
+    "iron_ore",
+    "gold_ore",
+    "diamond_ore",
+    "redstone_ore",
+    "bricks",
+    "planks",
+    "bedrock",
+    "snow",
+    "gravel",
+    "sandstone_side",
+    "sandstone_top",
+    "lumen",
+    "crafting_table",
+    "crafting_table_side",
+    "crafting_table_front",
+    "furnace_top",
+    "furnace_side",
+    "furnace_front",
+    "stone_bricks",
+    "mossy_cobble",
+    "coal_block",
+    "iron_block",
+    "gold_block",
+    "diamond_block",
+    "redstone_block"
+  ],
+  "variants": {
+    "log_spruce": {
+      "index": 0,
+      "target": "log_side"
+    },
+    "log_spruce_top": {
+      "index": 1,
+      "target": "log_top"
+    },
+    "planks_spruce": {
+      "index": 2,
+      "target": "planks"
+    },
+    "leaves_spruce": {
+      "index": 3,
+      "target": "leaves"
+    },
+    "log_birch": {
+      "index": 4,
+      "target": "log_side"
+    },
+    "log_birch_top": {
+      "index": 5,
+      "target": "log_top"
+    },
+    "planks_birch": {
+      "index": 6,
+      "target": "planks"
+    },
+    "leaves_birch": {
+      "index": 7,
+      "target": "leaves"
+    },
+    "log_cherry": {
+      "index": 8,
+      "target": "log_side"
+    },
+    "log_cherry_top": {
+      "index": 9,
+      "target": "log_top"
+    },
+    "planks_cherry": {
+      "index": 10,
+      "target": "planks"
+    },
+    "leaves_cherry": {
+      "index": 11,
+      "target": "leaves"
+    },
+    "sea_lantern": {
+      "index": 12,
+      "target": "lumen"
+    },
+    "redstone_lamp": {
+      "index": 13,
+      "target": "lumen"
+    },
+    "cobble_mossy": {
+      "index": 14,
+      "target": "cobblestone"
+    },
+    "stonebrick": {
+      "index": 15,
+      "target": "bricks"
+    }
+  },
+  "items": {
+    "100": {
+      "idx": 0,
+      "name": "stick"
+    },
+    "101": {
+      "idx": 1,
+      "name": "coal"
+    },
+    "102": {
+      "idx": 2,
+      "name": "diamond"
+    },
+    "103": {
+      "idx": 3,
+      "name": "raw_iron"
+    },
+    "104": {
+      "idx": 4,
+      "name": "iron_ingot"
+    },
+    "105": {
+      "idx": 5,
+      "name": "raw_gold"
+    },
+    "106": {
+      "idx": 6,
+      "name": "gold_ingot"
+    },
+    "107": {
+      "idx": 7,
+      "name": "redstone_dust"
+    },
+    "108": {
+      "idx": 8,
+      "name": "brick"
+    },
+    "109": {
+      "idx": 9,
+      "name": "charcoal"
+    },
+    "110": {
+      "idx": 10,
+      "name": "wood_pickaxe"
+    },
+    "111": {
+      "idx": 11,
+      "name": "wood_axe"
+    },
+    "112": {
+      "idx": 12,
+      "name": "wood_shovel"
+    },
+    "113": {
+      "idx": 13,
+      "name": "stone_pickaxe"
+    },
+    "114": {
+      "idx": 14,
+      "name": "stone_axe"
+    },
+    "115": {
+      "idx": 15,
+      "name": "stone_shovel"
+    },
+    "116": {
+      "idx": 16,
+      "name": "iron_pickaxe"
+    },
+    "117": {
+      "idx": 17,
+      "name": "iron_axe"
+    },
+    "118": {
+      "idx": 18,
+      "name": "iron_shovel"
+    },
+    "119": {
+      "idx": 19,
+      "name": "diamond_pickaxe"
+    },
+    "120": {
+      "idx": 20,
+      "name": "diamond_axe"
+    },
+    "121": {
+      "idx": 21,
+      "name": "diamond_shovel"
+    },
+    "122": {
+      "idx": 22,
+      "name": "flint"
+    },
+    "123": {
+      "idx": 23,
+      "name": "shears"
+    },
+    "124": {
+      "idx": 24,
+      "name": "wood_sword"
+    },
+    "125": {
+      "idx": 25,
+      "name": "stone_sword"
+    },
+    "126": {
+      "idx": 26,
+      "name": "iron_sword"
+    },
+    "127": {
+      "idx": 27,
+      "name": "diamond_sword"
+    },
+    "128": {
+      "idx": 28,
+      "name": "wood_hoe"
+    },
+    "129": {
+      "idx": 29,
+      "name": "stone_hoe"
+    },
+    "130": {
+      "idx": 30,
+      "name": "iron_hoe"
+    },
+    "131": {
+      "idx": 31,
+      "name": "diamond_hoe"
+    },
+    "132": {
+      "idx": 32,
+      "name": "gold_pickaxe"
+    },
+    "133": {
+      "idx": 33,
+      "name": "gold_axe"
+    },
+    "134": {
+      "idx": 34,
+      "name": "gold_shovel"
+    },
+    "135": {
+      "idx": 35,
+      "name": "gold_sword"
+    },
+    "136": {
+      "idx": 36,
+      "name": "gold_hoe"
+    }
+  },
+  "destroyStages": 10,
+  "catalogs": {
+    "textures/blocks": {
+      "sheet": "core/catalog_blocks.png",
+      "json": "core/catalog_blocks.json",
+      "count": 2628
+    },
+    "textures/items": {
+      "sheet": "core/catalog_items.png",
+      "json": "core/catalog_items.json",
+      "count": 1796
+    }
+  },
+  "environment": {
+    "sun": "textures/environment/sun.png",
+    "moonPhases": "textures/environment/moon_phases.png",
+    "clouds": "textures/environment/clouds.png",
+    "weather": "textures/environment/weather.png"
+  }
+}

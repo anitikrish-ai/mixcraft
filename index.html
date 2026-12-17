@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1b2a1e">
+<title>MIXCRAFT</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-state="boot">
+<canvas id="gl"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="crosshair" data-style="0"></div>
+  <div id="fps-badge" class="hidden"></div>
+  <pre id="debug" class="hidden"></pre>
+  <div id="underwater"></div>
+  <div id="toast"></div>
+  <div id="held-name"></div>
+  <div id="hotbar"></div>
+</div>
+<canvas id="overlay"></canvas>
+
+<div id="touch" class="hidden">
+  <div id="joy-base"><div id="joy-thumb"></div></div>
+  <button id="btn-pause" class="tbtn tiny" aria-label="Pause">II</button>
+  <button id="btn-crouch" class="tbtn small" aria-label="Sneak">SNEAK</button>
+  <button id="btn-inv" class="tbtn tiny" aria-label="Inventory">INV</button>
+  <button id="btn-attack" class="tbtn small" aria-label="Break">BREAK</button>
+  <button id="btn-place" class="tbtn small" aria-label="Place">PLACE</button>
+  <button id="btn-jump" class="tbtn" aria-label="Jump">JUMP</button>
+</div>
+
+<section id="screen-title" class="screen">
+  <h1 class="logo" aria-label="MIXCRAFT">
+    <span>M</span><span>I</span><span>X</span><span>C</span><span>R</span><span>A</span><span>F</span><span>T</span>
+  </h1>
+  <p class="tagline">A voxel sandbox adventure</p>
+  <button id="btn-play" class="btn primary">Play</button>
+  <div class="title-actions">
+    <button id="btn-title-options" class="btn mini">Options &amp; Pack…</button>
+    <button class="btn mini js-fs">Fullscreen: Off</button>
+  </div>
+  <p id="title-hint" class="hint"></p>
+  <p class="version">MCB Vanilla Pack &middot; Ultra 120 FPS &middot; Full Recipes &amp; PBR</p>
+</section>
+
+<section id="screen-loading" class="screen hidden">
+  <h2 class="logo small" aria-hidden="true">MIXCRAFT</h2>
+  <div class="bar"><div id="load-bar"></div></div>
+  <p id="load-text" class="hint">Generating world...</p>
+</section>
+
+<section id="screen-pause" class="screen hidden">
+  <div class="panel">
+    <h2>Paused</h2>
+    <button id="btn-resume" class="btn primary">Resume</button>
+    <label class="row">Render distance <output id="out-rd"></output><input id="set-rd" type="range" step="1"></label>
+    <label class="row">Field of view <output id="out-fov"></output><input id="set-fov" type="range" step="1"></label>
+    <label class="row">Sensitivity <output id="out-sens"></output><input id="set-sens" type="range" step="0.1"></label>
+    <button id="btn-options" class="btn">Options &amp; Controls…</button>
+    <button class="btn mini js-fs">Fullscreen: Off</button>
+    <button id="btn-shaders" class="btn">Shaders: On</button>
+    <button id="btn-bloom" class="btn">Bloom: On</button>
+    <button id="btn-shader-settings" class="btn">Shader settings…</button>
+    <button id="btn-mode" class="btn">Mode: Survival</button>
+    <button id="btn-quit" class="btn">Quit to title</button>
+    <p class="keys">WASD move &middot; Space jump &middot; Shift sprint &middot; C crouch &middot; Z zoom<br>Left click break &middot; Right click place / table / furnace &middot; Q / Mid-click pick block<br>E inventory &amp; recipes &middot; 1-9 / wheel hotbar &middot; F fly &middot; F3 info &middot; Esc pause</p>
+  </div>
+</section>
+
+<section id="screen-options" class="screen hidden">
+  <div class="panel opt-panel">
+    <h2>Options &amp; Customization</h2>
+    <div id="options-panel"></div>
+  </div>
+</section>
+
+<section id="screen-shaders" class="screen hidden"><div class="panel sp-panel"><h2>Shader settings</h2><div id="shader-panel"></div><button id="btn-shaders-back" class="btn primary">Back</button></div></section>
+
+<section id="screen-inventory" class="screen hidden"><div id="inv-panel" class="panel inv"></div></section>
+
+<section id="screen-error" class="screen hidden">
+  <div class="panel">
+    <h2>Something went wrong</h2>
+    <pre id="error-text"></pre>
+    <button id="btn-reload" class="btn primary">Reload</button>
+  </div>
+</section>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

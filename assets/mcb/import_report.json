@@ -1,0 +1,47 @@
+{
+  "sourceRepo": "https://github.com/YozakuraStudios/MCBVanillaResourcePack.git",
+  "generatedAt": "2026-12-17T10:47:09.604Z",
+  "counts": {
+    "copiedPng": 4928,
+    "copiedJpg": 18,
+    "convertedTgaToPng": 3368,
+    "convertedHdrToPng": 6,
+    "copiedJson": 5010,
+    "skippedNonVisual": 5694,
+    "incompatible": 1
+  },
+  "categories": {
+    "animation_controllers": 74,
+    "animations": 144,
+    "atmospherics": 18,
+    "attachables": 55,
+    "biomes": 90,
+    "root": 7,
+    "color_grading": 15,
+    "entity": 182,
+    "fogs": 81,
+    "lighting": 16,
+    "models": 200,
+    "particles": 194,
+    "render_controllers": 174,
+    "textures/blocks": 2641,
+    "textures/colormap": 8,
+    "textures/environment": 18,
+    "textures/root": 7,
+    "textures/items": 1796,
+    "ui": 205,
+    "water": 1
+  },
+  "incompatibleFiles": [
+    {
+      "file": "textures/items/egg_template.pdn",
+      "reason": "Unsupported editor/binary asset extension (.pdn)"
+    }
+  ],
+  "skippedSummary": {
+    "font": 179,
+    "sounds": 5245,
+    "root": 1,
+    "texts": 269
+  }
+}
