@@ -1,0 +1,33 @@
+
+# ==========================================
+# MIXCRAFT - GLOBAL ROBOTS POLICY
+# Website: MIXCRAFT
+# Repository: anitikrish-ai/mixcraft
+# ==========================================
+
+User-agent: *
+
+# Allow public website
+Allow: /
+
+# Allow game resources
+Allow: /css/
+Allow: /src/
+Allow: /assets/
+
+# Block development-only directories
+Disallow: /.git/
+Disallow: /server/
+Disallow: /tests/
+Disallow: /tools/
+
+# Block private configuration files
+Disallow: /.env
+Disallow: /.env.example
+
+# Block internal project files
+Disallow: /package.json
+
+# ==========================================
+# END
+# ==========================================
