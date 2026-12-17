@@ -3,7 +3,7 @@
 import { SETTING_LIMITS } from '../config.js';
 import { ITEMS, itemName, itemColor } from '../items.js';
 
-const SCREENS = ['title', 'loading', 'pause', 'inventory', 'error'];
+const SCREENS = ['shaders', 'title', 'loading', 'pause', 'inventory', 'error'];
 
 export class UI {
   constructor() {

@@ -7,6 +7,7 @@ import { B } from './world/blocks.js';
 import { World } from './world/world.js';
 import { generateTiles } from './world/textures.js';
 import { Renderer } from './render/renderer.js';
+import { initShaderPanel } from './ui/shaderpanel.js';
 import { Player } from './player/player.js';
 import { Input, isTouchDevice } from './input/input.js';
 import { UI } from './ui/ui.js';
@@ -70,7 +71,7 @@ class Game {
 
   boot() {
     try {
-      this.renderer = new Renderer(this.canvas, generateTiles());
+      this.renderer = new Renderer(this.canvas);
     } catch (e) {
       console.error(e);
       this.ui.showError(
@@ -157,6 +158,9 @@ class Game {
       bloomBtn.disabled = !s.shaders;
       this.renderer.setShaders({ enabled: !!s.shaders, bloom: !!s.bloom });
     };
+    this.shaderPanel = initShaderPanel(ui.el('shader-panel'), this.renderer, { touch });
+    ui.el('btn-shader-settings').addEventListener('click', () => { this.shaderPanel.refresh(); ui.showScreen('shaders'); });
+    ui.el('btn-shaders-back').addEventListener('click', () => ui.showScreen('pause'));
     shBtn.addEventListener('click', () => { s.shaders = s.shaders ? 0 : 1; saveSettings(s); syncShaders(); });
     bloomBtn.addEventListener('click', () => { s.bloom = s.bloom ? 0 : 1; saveSettings(s); syncShaders(); });
     syncShaders();

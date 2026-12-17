@@ -2,14 +2,16 @@
 //
 // - Only faces that can actually be seen are emitted (hidden faces between solid blocks are culled).
 // - Per-vertex ambient occlusion gives soft corner shading, and quads are flipped to avoid AO artifacts.
-// - Water goes into its own mesh so it can be drawn in a separate transparent pass.
+// - Water and glass go into their own meshes so they can be drawn in separate transparent passes.
+// - Glass faces carry a 4-bit mask telling which in-plane neighbours are also glass (connected glass).
 //
-// Vertex layout (7 floats = 28 bytes): x, y, z (chunk-local), u, v, texture layer, light.
+// Vertex layout (8 floats = 32 bytes): x, y, z (chunk-local), u, v, texture layer, light (face shade x AO),
+// meta (face index 0-5 + 8 * connected-glass edge mask).
 
 import { CHUNK_SIZE as CS, WORLD_HEIGHT as H } from '../config.js';
-import { B, RENDER, IS_OPAQUE, RENDER_KIND, EMISSIVE, FACE_LAYER } from './blocks.js';
+import { B, RENDER, IS_OPAQUE, RENDER_KIND, EMISSIVE, TRANSLUCENT, FACE_LAYER } from './blocks.js';
 
-export const VERTEX_FLOATS = 7;
+export const VERTEX_FLOATS = 8;
 
 const PW = CS + 2; // padded width: one block of neighbour data on every side
 const PH = H + 2;
@@ -39,6 +41,16 @@ const STRIDE = [SX, SY, SZ];
 const FACE_OFF = FACE_N.map((n) => n[0] * SX + n[1] * SY + n[2] * SZ);
 const FACE_US = FACE_U.map((u) => u[0] * SX + u[1] * SY + u[2] * SZ);
 const FACE_VS = FACE_V.map((v) => v[0] * SX + v[1] * SY + v[2] * SZ);
+// For connected glass: the neighbour offsets, per face, that lie on the texture's left/right/top/bottom sides
+// (bit 1 = u- side, 2 = u+ side, 4 = v- side, 8 = v+ side), derived from FACE_UV so they follow the texture orientation.
+const FACE_CONNECT = FACE_UV.map((uvs, f) => {
+  const dua = uvs[1][0] - uvs[0][0]; const dva = uvs[1][1] - uvs[0][1];
+  const dub = uvs[3][0] - uvs[0][0]; const dvb = uvs[3][1] - uvs[0][1];
+  const us = FACE_US[f]; const vs = FACE_VS[f];
+  let uStep; let vStep;
+  if (dua !== 0) { uStep = dua > 0 ? us : -us; vStep = dvb > 0 ? vs : -vs; } else { uStep = dub > 0 ? vs : -vs; vStep = dva > 0 ? us : -us; }
+  return [-uStep, uStep, -vStep, vStep];
+});
 const WATER_TOP = 0.875; // water surface sits slightly below the block top
 void STRIDE;
 
@@ -74,6 +86,7 @@ class MeshBuffer {
 
 const solidBuf = new MeshBuffer(1 << 16, 1 << 14);
 const waterBuf = new MeshBuffer(1 << 14, 1 << 12);
+const glassBuf = new MeshBuffer(1 << 12, 1 << 10);
 const aoTmp = new Float32Array(4);
 
 function fillPadded(world, chunk) {
@@ -111,12 +124,13 @@ function fillPadded(world, chunk) {
 /**
  * Builds the mesh for one chunk. All 8 neighbouring chunks should be generated first
  * (missing ones are treated as solid rock, which only hides border faces).
- * Returns { solid, water, quads } where solid/water are { verts, indices } or null.
+ * Returns { solid, water, glass, quads } where solid/water/glass are { verts, indices } or null.
  */
 export function meshChunk(world, chunk) {
   fillPadded(world, chunk);
   solidBuf.reset();
   waterBuf.reset();
+  glassBuf.reset();
   let quads = 0;
   const maxY = Math.min(H - 1, chunk.maxY + 1);
 
@@ -129,7 +143,8 @@ export function meshChunk(world, chunk) {
         const kind = RENDER_KIND[id];
         if (kind === RENDER.NONE) continue;
         const isWater = kind === RENDER.WATER;
-        const buf = isWater ? waterBuf : solidBuf;
+        const isGlass = TRANSLUCENT[id] === 1;
+        const buf = isWater ? waterBuf : isGlass ? glassBuf : solidBuf;
         const emissive = EMISSIVE[id] === 1;
         const lowerTop = isWater && padded[base + SY] !== B.WATER;
 
@@ -143,6 +158,11 @@ export function meshChunk(world, chunk) {
           const uvs = FACE_UV[f];
           const layer = FACE_LAYER[id * 6 + f];
           const shadeBase = FACE_SHADE[f];
+          let meta = f;
+          if (isGlass) {
+            const co = FACE_CONNECT[f];
+            for (let k = 0; k < 4; k++) if (padded[base + co[k]] === id) meta += 8 << k;
+          }
 
           // Ambient occlusion per corner (skipped for water and emissive blocks).
           if (isWater || emissive) {
@@ -179,6 +199,7 @@ export function meshChunk(world, chunk) {
             buf.f[o + 4] = uvs[c][1];
             buf.f[o + 5] = layer;
             buf.f[o + 6] = light;
+            buf.f[o + 7] = meta;
             buf.fl += VERTEX_FLOATS;
           }
 
@@ -198,5 +219,5 @@ export function meshChunk(world, chunk) {
     }
   }
 
-  return { solid: solidBuf.finish(), water: waterBuf.finish(), quads };
+  return { solid: solidBuf.finish(), water: waterBuf.finish(), glass: glassBuf.finish(), quads };
 }

@@ -293,3 +293,12 @@ body[data-state=inventory] #hotbar, body[data-state=inventory] #held-name { disp
 
 .btn.mini { font-size: 13px; padding: 6px 14px; min-height: 0; margin-top: 6px; }
 .btn:disabled { opacity: 0.5; }
+
+.sp-panel { max-height: 90vh; overflow-y: auto; width: min(640px, 94vw); }
+.sp-panel h3 { margin: 14px 0 4px; font-size: 14px; opacity: .8; text-transform: uppercase; letter-spacing: .08em; }
+.sp-presets { display: flex; gap: 8px; margin: 8px 0; }
+.sp-presets .btn { flex: 1; }
+.sp-status { font-size: 13px; opacity: .85; margin-bottom: 6px; }
+.sp-row { display: grid; grid-template-columns: 1.3fr 1.4fr 1.3fr; gap: 10px; align-items: center; padding: 3px 0; font-size: 13px; }
+.sp-row input { width: 100%; }
+.sp-val { text-align: right; opacity: .85; }

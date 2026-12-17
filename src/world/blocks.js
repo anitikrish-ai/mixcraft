@@ -57,6 +57,7 @@ function def(id, name, o) {
     hardness: o.hardness ?? 1, // -1 = unbreakable
     tool: o.tool ?? null, // preferred tool: 'pickaxe' | 'axe' | 'shovel'
     light: o.light ?? 0, // emitted light level 0-15 (used by later lighting work)
+    translucent: o.translucent === true, // drawn in the blended glass pass instead of the opaque pass
   };
 }
 
@@ -68,7 +69,7 @@ def(B.COBBLESTONE, 'Cobblestone', { tiles: 'cobblestone', hardness: 2, tool: 'pi
 def(B.LOG, 'Wood', { tiles: { top: 'log_top', side: 'log_side', bottom: 'log_top' }, hardness: 2, tool: 'axe' });
 def(B.LEAVES, 'Leaves', { tiles: 'leaves', opaque: false, hardness: 0.2 });
 def(B.SAND, 'Sand', { tiles: 'sand', hardness: 0.5, tool: 'shovel' });
-def(B.GLASS, 'Glass', { tiles: 'glass', opaque: false, hardness: 0.3 });
+def(B.GLASS, 'Glass', { tiles: 'glass', opaque: false, hardness: 0.3, translucent: true });
 def(B.WATER, 'Water', { tiles: 'water', solid: false, opaque: false, render: RENDER.WATER, hardness: -1 });
 def(B.LAVA, 'Lava', { tiles: 'lava', solid: false, opaque: false, render: RENDER.LAVA, hardness: -1, light: 15 });
 def(B.COAL_ORE, 'Coal Ore', { tiles: 'coal_ore', hardness: 3, tool: 'pickaxe' });
@@ -91,6 +92,11 @@ export const IS_SOLID = new Uint8Array(256);
 export const IS_OPAQUE = new Uint8Array(256);
 export const RENDER_KIND = new Uint8Array(256);
 export const EMISSIVE = new Uint8Array(256);
+export const TRANSLUCENT = new Uint8Array(256);
+/** Emitted light colour (0-1 rgb) per block id, used by the voxel light engine. */
+export const LIGHT_COLOR = new Float32Array(256 * 3);
+/** Light level (0-15) per block id. */
+export const LIGHT_LEVEL = new Uint8Array(256);
 /** Texture layer per (block id, face): FACE_LAYER[id * 6 + face]. */
 export const FACE_LAYER = new Uint8Array(256 * 6);
 
@@ -100,6 +106,8 @@ for (const d of BLOCK_DEFS) {
   IS_OPAQUE[d.id] = d.opaque ? 1 : 0;
   RENDER_KIND[d.id] = d.render;
   EMISSIVE[d.id] = d.render === RENDER.LAVA || d.id === B.LUMEN ? 1 : 0;
+  TRANSLUCENT[d.id] = d.translucent ? 1 : 0;
+  LIGHT_LEVEL[d.id] = d.light;
   const top = tileLayer(d.tiles.top);
   const side = tileLayer(d.tiles.side);
   const bottom = tileLayer(d.tiles.bottom);
@@ -118,3 +126,9 @@ IS_OPAQUE[B.UNLOADED] = 1;
 export function getBlockDef(id) {
   return BLOCK_DEFS[id] || null;
 }
+
+// Emitted light colours: warm lamps, orange lava, deep red redstone ore.
+function setLightColor(id, r, g, b) { LIGHT_COLOR[id * 3] = r; LIGHT_COLOR[id * 3 + 1] = g; LIGHT_COLOR[id * 3 + 2] = b; }
+setLightColor(B.LUMEN, 1.0, 0.82, 0.5);
+setLightColor(B.LAVA, 1.0, 0.45, 0.12);
+setLightColor(B.REDSTONE_ORE, 1.0, 0.12, 0.08);

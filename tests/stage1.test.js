@@ -38,7 +38,7 @@ function flatWorld(fill = (x, y, z) => (y < 10 ? B.STONE : B.AIR)) {
 }
 
 function quadsOf(mesh) {
-  return mesh.solid ? mesh.solid.indices.length / 6 : 0;
+  return (mesh.solid ? mesh.solid.indices.length / 6 : 0) + (mesh.glass ? mesh.glass.indices.length / 6 : 0);
 }
 
 // ---------- noise & randomness ----------
@@ -71,7 +71,7 @@ test('hash01 is in [0,1) and well spread', () => {
 
 // ---------- textures & blocks ----------
 
-test('every tile is a 16x16 RGBA image and every block face has a texture', () => {
+test('every tile is a 32x32 RGBA image and every block face has a texture', () => {
   const tiles = generateTiles();
   assert.equal(tiles.length, TILE_NAMES.length);
   for (const t of tiles) assert.equal(t.length, TILE_SIZE * TILE_SIZE * 4);
